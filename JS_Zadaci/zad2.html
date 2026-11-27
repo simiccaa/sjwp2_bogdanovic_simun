@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter counter</title>
+    <style>
+        div{
+        background-color: red;
+        margin-top: 200px;
+        margin-left: 700px;
+        width: 400px;
+        height: 500px;
+        text-align: center;
+    }
+    </style>
+</head>
+<body>
+    <div>
+        <h1 id="h1">letter counter</h1>
+        <input type="text">
+        <h2 id="h2"></h2>
+    </div>
+
+    <script>
+        const h1 = document.getElementById("h1");
+        const text = document.querySelector("input");
+        const h2 = document.getElementById("h2");
+        let n=0;
+        h2.innerHTML = "Letter count: ";
+        text.addEventListener("keydown", function(event){
+           if(event.key != "Backspace"){
+            n++;
+            h2.innerHTML = "Letter count: " + n;
+           }
+           else if(event.key === "Backspace" && n>0){
+            n--;
+            h2.innerHTML = "Letter count: " + n;
+           }
+        });
+    </script>
+</body>
+</html>

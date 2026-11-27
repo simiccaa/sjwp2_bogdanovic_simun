@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background color changer</title>
+    <style>
+    div{
+        margin-top: 200px;
+        margin-left: 700px;
+        width: 400px;
+        height: 500px;
+        text-align: center;
+    }
+    </style>
+</head>
+<body>
+    <div id="red">
+    <h1 id="h1">Background color changer</h1>
+    <button id="btn">Change Background</button>
+    </div>
+    <script>
+        const div = document.getElementById("red");
+        const h1 = document.getElementById("h1");
+        const btn = document.getElementById("button");
+        div.style.backgroundColor = "Red";
+        btn.onclick = function(){
+            if(div.id = "Red"){
+                div.style.backgroundColor = "Cyan";
+                div.id = "Cyan"
+           } else {
+                if(div.id = "Cyan"){
+                    div.style.backgroundColor = "Red";
+                    div.id = "Red"
+                }
+            }
+        };
+    </script>
+</body>
+</html>
