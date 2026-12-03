@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zvučna ploča</title>
+  <style>
+body {
+  text-align: center;
+  background-color: #283149;
+  }
+
+.w{
+    background-image: url(./images/tom1.png);
+  }
+
+.a{
+    background-image: url(./images/snare.png);
+  }
+
+.s{
+  background-image: url(./images/kick.png);
+  }
+
+.d{
+  background-image: url(./images/crash.png);
+  }
+
+.div{
+    margin: 10% auto;
+  }
+
+.drum {
+  outline: none;
+  border: 10px solid #404B69;
+  font-size: 5rem;
+  font-family: 'Arvo', cursive;
+  line-height: 2;
+  font-weight: 900;
+  color: #DA0463;
+  text-shadow: 3px 0 #DBEDF3;
+  border-radius: 15px;
+  display: inline-block;
+  width: 150px;
+  height: 150px;
+  text-align: center;
+  margin: 10px;
+  background-color: white;
+}
+
+.pressed {
+  box-shadow: 0 3px 4px 0 #DBEDF3;
+  opacity: 0.5;
+}
+  </style>
+</head>
+<body>
+
+  <div class="div">
+  <button class="drum w">w</button>
+  <button class="drum a">a</button>
+  <button class="drum s">s</button>
+  <button class="drum d">d</button>
+  </div>
+  
+
+  <h2></h2>
+  <script>
+for (let i = 0; i<document.querySelectorAll(".drum").length; i++)
+{
+  document.querySelectorAll(".drum")[i].addEventListener("click", function(){
+    let buttonInnerHTML = this.innerHTML;
+    makeSound(buttonInnerHTML);
+    buttonAnimation(buttonInnerHTML);
+  });
+}
+
+  document.addEventListener("keydown", function(event){
+    makeSound(event.key);
+    buttonAnimation(event.key)
+});
+
+function makeSound(key){
+  switch (key){
+    case "w":
+      let tom1 = new Audio("audios/tom-1.mp3");
+      tom1.play;
+      break;
+    case "a":
+      let snare = new Audio("audios/snare.mp3");
+      snare.play;
+      break;  
+    case "s":
+      let kick = new Audio("audios/kick-bass.mp3");
+      kick.play;
+      break;
+    case "d":
+      let crash = new Audio("audios/crash.mp3");
+      crash.play;
+      break;
+
+    default:
+      console.log(key);
+      break;
+  }
+}
+
+function buttonAnimation(currentKey){
+  let activeButton = document.querySelector("." +currentKey);
+
+  activeButton.classList.add("pressed");
+  setTimeout(function(){
+    activeButton.classList.remove("pressed");
+  }, 100);
+}
+
+const tipka = document.querySelector("h2");
+  document.addEventListener("keydown", function(event){
+    if(event.key === "w" || event.key === "a" || event.key === "s"|| event.key === "d"){
+      tipka.textContent = "Pritisnuta tipka: " + event.key;
+    }
+    else{
+      tipka.textContent = "Nema zvuka za pritisnutu tipku";
+    }
+  });
+  
+  </script>
+</body>
+</html>
