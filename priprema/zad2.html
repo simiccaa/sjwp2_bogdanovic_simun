@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
   <style>
+
   #pravokutnik{
   width: 300px;
   height: 150px;
@@ -37,7 +38,6 @@
   <h2></h2>
 
   <script>
-    
     let btn = document.getElementById("pravokutnik");
     let btn2 = document.getElementsByClassName("pokreni");
     let start = null;
@@ -51,17 +51,17 @@
     });
     btn.addEventListener("click", function(){
       if (start === null) {
-        document.querySelector("h2").textContent = "Prerano";
+        document.querySelector("h2").textContent = "Prerano!";
         return;
       }
       let end = new Date().getTime();
-      let time = (end - start) / 1000;
-      document.querySelector("h2").innerHTML = "Vrijeme reakcije: " + time + " sekundi nakon što je pritisnut gumb za pokretanje igre";
+      let time = (end - start);
+      document.querySelector("h2").innerHTML = "Vrijeme reakcije: " + time + " milisekundi";
+      btn.style.backgroundColor = "Red";
     });
-
-    
-
-
+    btn2[0].addEventListener("click", function(){
+      document.querySelector("h2").textContent = "";
+    });
   </script>
 </body>
 </html>
