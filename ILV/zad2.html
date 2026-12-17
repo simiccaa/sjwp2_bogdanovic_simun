@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promjena izgleda</title>
+  <style>
+    button {
+      margin: 10px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint praesentium modi unde eveniet aliquid nemo repellat
+    deleniti hic reiciendis recusandae. Hic voluptatum aperiam tempore quibusdam deleniti soluta optio esse unde.</h1>
+  <button id="red">Crvena</button>
+  <button id="blue">plava</button>
+  <button id="green">Zelena</button>
+
+  <script>
+    const odlomak = document.querySelector("h1");
+    const btn1 = document.getElementById("red");
+    const btn2 = document.getElementById("blue");
+    const btn3 = document.getElementById("green");
+
+    btn1.addEventListener("click", function () {
+      odlomak.style.color = "Red"
+    });
+    btn2.addEventListener("click", function () {
+      odlomak.style.color = "blue"
+    });
+    btn3.addEventListener("click", function () {
+      odlomak.style.color = "green"
+    });
+  </script>
+</body>
+
+</html>

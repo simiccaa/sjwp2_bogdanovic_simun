@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automobil</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+    }
+
+    #podaci {
+      margin: 1rem 0;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Automobil</h1>
+  <div id="podaci" aria-live="polite"></div>
+  <button id="ubrzaj">Ubrzaj</button>
+  <button id="uspori">Uspori</button>
+
+  <script>
+    const auto = {
+      marka: "Toyota",
+      model: "Corolla",
+      godina: 2020,
+      brzina: 40,
+      prikaziPodatke() {
+        return `Marka: ${this.marka}<br>Model: ${this.model}<br>Godina: ${this.godina}<br>Trenutačna brzina: ${this.brzina} km/h`;
+      },
+      ubrzaj() {
+        this.brzina += 10;
+      },
+      uspori() {
+        this.brzina = Math.max(0, this.brzina - 10);
+      }
+    };
+
+    const prikaziPodatke = () => {
+      document.getElementById("podaci").innerHTML = auto.prikaziPodatke();
+    };
+
+    document.getElementById("ubrzaj").addEventListener("click", () => {
+      auto.ubrzaj();
+      prikaziPodatke();
+    });
+
+    document.getElementById("uspori").addEventListener("click", () => {
+      auto.uspori();
+      prikaziPodatke();
+    });
+
+    prikaziPodatke();
+  </script>
+</body>
+
+</html>

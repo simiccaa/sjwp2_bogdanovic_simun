@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dobrodošli</title>
+  <style>
+  </style>
+</head>
+
+<body>
+  <h1>Dobrodošli</h1>
+  <input id="unos" type="text">
+  <button>Prikaži poruku!</button>
+  <h2></h2>
+
+  <script>
+    let btn = document.querySelector("button");
+    let unos = document.querySelector("input");
+    let ispis = document.querySelector("h2");
+
+
+    btn.addEventListener("click", function (event) {
+      if (unos.value != "") {
+        ispis.innerHTML = "Pozdrav, " + unos.value + "! Dobrodošli na stranicu.";
+      }
+      else {
+        ispis.innerHTML = "Molimo unesite ime!";
+      }
+    });
+  </script>
+</body>
+
+</html>
