@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termostat</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .kartica {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #temperatura {
+            font-size: 35px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #4c5dcc;
+        }
+
+        #stanje {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="kartica">
+        <h1>Termostat</h1>
+
+        <p>Trenutna temperatura:</p>
+        <div id="temperatura">22 °C</div>
+
+        <p id="zadana">Zadana temperatura: 22 °C</p>
+
+        <button id="ukljuci">Uključi</button>
+        <button id="iskljuci">Isključi</button>
+
+        <br>
+
+        <button id="povecaj">+ Povećaj</button>
+        <button id="smanji">- Smanji</button>
+
+        <p id="stanje"></p>
+    </div>
+
+    <script>
+        // Objektni literal Termostat
+        const Termostat = {
+            temperatura: 22,
+            zadanaTemperatura: 22,
+            ukljucen: false,
+
+            // Uključivanje termostata
+            ukljuci: function() {
+                this.ukljucen = true;
+            },
+
+            // Isključivanje termostata
+            iskljuci: function() {
+                this.ukljucen = false;
+            },
+
+            // Povećavanje zadane temperature
+            povecaj: function() {
+                if (this.ukljucen) {
+                    this.zadanaTemperatura++;
+                    this.temperatura++;
+                }
+            },
+
+            // Smanjivanje zadane temperature
+            smanji: function() {
+                if (this.ukljucen) {
+                    this.zadanaTemperatura--;
+                    this.temperatura--;
+                }
+            },
+
+            // Prikaz stanja termostata
+            prikaziStanje: function() {
+                return "Termostat je " +
+                    (this.ukljucen ? "uključen" : "isključen") +
+                    ".<br>Zadana temperatura: " +
+                    this.zadanaTemperatura + " °C";
+            }
+        };
+
+        // Ažuriranje prikaza na stranici
+        function azurirajPrikaz() {
+            document.getElementById("temperatura").textContent =
+                Termostat.temperatura + " °C";
+
+            document.getElementById("zadana").textContent =
+                "Zadana temperatura: " +
+                Termostat.zadanaTemperatura + " °C";
+
+            document.getElementById("stanje").innerHTML =
+                Termostat.prikaziStanje();
+        }
+
+        // Povezivanje gumba pomoću addEventListener()
+
+        document.getElementById("ukljuci").addEventListener("click", function() {
+            Termostat.ukljuci();
+            azurirajPrikaz();
+        });
+
+        document.getElementById("iskljuci").addEventListener("click", function() {
+            Termostat.iskljuci();
+            azurirajPrikaz();
+        });
+
+        document.getElementById("povecaj").addEventListener("click", function() {
+            if (Termostat.ukljucen) {
+                Termostat.povecaj();
+            } else {
+                alert("Termostat je isključen! Prvo ga uključite.");
+            }
+
+            azurirajPrikaz();
+        });
+
+        document.getElementById("smanji").addEventListener("click", function() {
+            if (Termostat.ukljucen) {
+                Termostat.smanji();
+            } else {
+                alert("Termostat je isključen! Prvo ga uključite.");
+            }
+
+            azurirajPrikaz();
+        });
+
+        // Početni prikaz
+        azurirajPrikaz();
+
+    </script>
+
+</body>
+</html>
